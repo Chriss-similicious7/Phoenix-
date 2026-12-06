@@ -75,8 +75,4 @@ document.getElementById('homeName').innerText=D.name?'Hola, '+D.name+'!':'Hola, 
 document.getElementById('xpText').innerText=D.xp+' XP total';document.getElementById('xpBar').style.width=pct+'%';document.getElementById('nextLevel').innerText=pct+'/100 XP to Level '+(lv+1);
 document.getElementById('hello').innerText=D.name?('Hola, '+D.name+'!'):'Add your name above';document.getElementById('profileStats').innerHTML='⭐ XP: '+D.xp+'<br>🔥 Streak: '+D.streak+' days<br>✅ Lessons: '+D.done.length+'/10<br>🏆 Level: '+lv+'<br>👑 PRO: '+(D.pro?'YES - Unlocked!':'No - Free');
 document.getElementById('proStatus').innerText=D.pro?'✅ PRO ACTIVE - All Unlocked!':'🔒 Free: Only first 3 lessons unlocked';
-let h='';lessons.forEach((l,i)=>{let unlocked=D.pro||i==0||D.done.includes(i-1);let done=D.done.includes(i);h+='<div class="lesson"><div><b>Lesson '+(i+1)+': '+l[0]+'</b><br><span class="small">'+l[1]+' • '+l[2]+'</span><br>'+(done?'✅ DONE':unlocked?'🔓 OPEN':'🔒 LOCKED')+'</div><div><button onclick="speak(\''+l[2]+'\')">🔊</button><button onclick="doLesson('+i+')" '+(unlocked?'':'disabled')+'>Start</button></div></div>';});document.getElementById('lessons').innerHTML=h;
-let all=[{n:D.name||'You',xp:D.xp},{n:'Maria',xp:240},{n:'Kevin',xp:180},{n:'Aisha',xp:120}];D.friends.forEach(f=>{if(!['Maria','Kevin','Aisha'].includes(f))all.push({n:f,xp:50})});all.sort((a,b)=>b.xp-a.xp);let bh='';all.forEach((p,i)=>{bh+='<p>'+(i+1)+'. '+(i==0?'🥇':i==1?'🥈':i==2?'🥉':'')+' '+p.n+' - '+p.xp+' XP '+(p.n==(D.name||'You')?'← YOU':'')+'</p>';});document.getElementById('board').innerHTML=bh;document.getElementById('miniBoard').innerHTML=bh;
-}
-render();
-</script></body></html>
+let h='';
