@@ -1,147 +1,82 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PHOENIX SPANISH</title>
+<title>PHOENIX - Learn Spanish</title>
 <style>
-body{font-family:Arial;background:#FF6B35;color:#fff;text-align:center;margin:0;padding:20px}
-.card{background:#fff;color:#000;border-radius:15px;padding:15px;margin:10px auto;max-width:400px;text-align:left}
-button{background:#FF6B35;color:#fff;border:0;padding:10px 15px;border-radius:10px;font-weight:700;margin:5px;cursor:pointer}
-button:disabled{background:#ccc}
-input{width:90%;padding:10px;border-radius:10px;border:1px solid #ccc}
-.top{background:#fff;color:#000;border-radius:15px;padding:10px;max-width:400px;margin:auto}
+*{box-sizing:border-box}body{font-family:Arial,sans-serif;background:#0F0F1A;color:#fff;margin:0;padding:0 0 80px}
+header{background:linear-gradient(90deg,#FF6B35,#FF2E63);padding:15px;text-align:center;position:sticky;top:0;z-index:9}
+header h1{margin:0;font-size:22px}header p{margin:2px;opacity:.9;font-size:13px}
+.wrap{max-width:480px;margin:auto;padding:12px}
+.card{background:#1E1E2E;border-radius:16px;padding:14px;margin:10px 0;border:1px solid #333}
+.card h3{margin:0 0 8px}button{background:#FF6B35;color:#fff;border:0;padding:11px 14px;border-radius:12px;font-weight:800;margin:4px 2px;cursor:pointer}
+button.sec{background:#2A2A3F}button.green{background:#00C853}button.gold{background:#FFC107;color:#000}
+input,textarea{width:100%;padding:11px;border-radius:12px;border:1px solid #444;background:#12121F;color:#fff;margin:5px 0}
+.bar{height:12px;background:#333;border-radius:20px;overflow:hidden}.fill{height:100%;background:linear-gradient(90deg,#FFC107,#FF6B35);width:0%}
+.row{display:flex;gap:8px}.box{flex:1;background:#2A2A3F;border-radius:14px;padding:10px;text-align:center}
+.box b{font-size:20px;display:block}.badge{display:inline-block;background:#FFC107;color:#000;padding:3px 8px;border-radius:20px;font-size:12px;font-weight:800}
+nav{position:fixed;bottom:0;left:0;right:0;background:#1A1A28;display:flex;border-top:1px solid #333;z-index:99}
+nav button{flex:1;background:0;border:0;color:#aaa;font-size:12px;padding:10px 2px}nav button.on{color:#FF6B35}
+.lesson{display:flex;justify-content:space-between;align-items:center;background:#26263A;border-radius:14px;padding:12px;margin:8px 0}
+.chat{height:220px;overflow:auto;background:#12121F;border-radius:12px;padding:10px;text-align:left}
+.msg{margin:6px 0;padding:8px 10px;border-radius:12px;max-width:85%}.me{background:#FF6B35;margin-left:auto}.ai{background:#2A2A3F}
+.small{font-size:12px;opacity:.7}
 </style></head>
 <body>
-<h1>🔥 PHOENIX SPANISH</h1>
-<p>From Hola to Fluent</p>
-<div class="top"><b>⭐ XP: <span id="xp">0</span> | 🔥 Streak: <span id="streak">0</span> days | ✅ Lessons Done: <span id="done">0</span>/10</b><br><button onclick="resetAll()">Reset Progress</button></div>
-
-<div class="card"><h3>👤 Your Name</h3><input id="nameInput" placeholder="Type your name"><button onclick="saveName()">Save Name</button><p id="hello"></p></div>
-
-<div id="lessons"></div>
-
-<div class="card"><h3>🎤 Speak Practice</h3><p>Say: <b>Hola, me llamo Phoenix</b></p><button onclick="speak('Hola, me llamo Phoenix')">🔊 Hear It</button><button onclick="listen()">🎤 Speak Now</button><p id="listenResult"></p></div>
-
+<header><h1>🔥 PHOENIX</h1><p>From Hola to Fluent • Better Than Duolingo</p></header>
+<div class="wrap">
+<div id="tab-home">
+<div class="card"><div style="display:flex;justify-content:space-between"><div><b id="homeName">Hola, Learner!</b><br><span class="badge" id="levelBadge">LEVEL 1 • BEGINNER</span><br><span class="small" id="xpText"></span></div><div style="font-size:38px">🦅</div></div><br><div class="bar"><div class="fill" id="xpBar"></div></div><p class="small" id="nextLevel"></p><button onclick="go('learn')">▶ Continue Learning</button><button class="sec" onclick="go('ai')">🤖 Ask Phoenix AI</button></div>
+<div class="row"><div class="box">🔥<b id="streak1">0</b>Streak</div><div class="box">⭐<b id="xp1">0</b>XP</div><div class="box">✅<b id="done1">0/10</b>Lessons</div></div>
+<div class="card"><h3>🎯 Daily Goal</h3><p>Do 1 lesson + 1 quiz today to keep your streak!</p><button class="green" onclick="doQuiz()">🎯 Daily Quiz +20 XP</button><button onclick="go('dictionary')">📖 Open Dictionary</button></div>
+<div class="card"><h3>👥 Top Learners Today</h3><div id="miniBoard"></div><button class="sec" onclick="go('friends')">See Full Leaderboard →</button></div>
+<div class="card" style="border:2px solid #FFC107"><h3>👑 PHOENIX PRO</h3><p>Free: 3 Lessons • PRO: All 10 Lessons + Unlimited AI + Certificate + No Ads</p><p><b>Only 200 KES one-time</b><br>Send via M-Pesa to: <b>0746413553</b><br>Then WhatsApp proof to same number</p><button class="gold" onclick="goPro()">👑 GO PRO - 200 KES</button><p class="small" id="proStatus"></p></div>
+</div>
+<div id="tab-learn" style="display:none"><div class="card"><h3>📚 Learn Spanish - 10 Lessons</h3><p class="small">Finish one to unlock next. Tap Hear to listen, Start to play.</p></div><div id="lessons"></div></div>
+<div id="tab-dictionary" style="display:none"><div class="card"><h3>📖 Phoenix Dictionary</h3><input id="dictInput" placeholder="Type English or Spanish... e.g. love, agua, gracias" oninput="searchDict()"><div id="dictResult"></div><p class="small">Try: hello, thank you, water, friend, family, love, food, house, school, dog, cat, happy</p></div><div class="card"><h3>🔥 Word of the Day</h3><b style="font-size:22px">¡Vamos!</b><p>Means: Let's go! — Example: ¡Vamos a aprender! (Let's go learn!)</p><button onclick="speak('Vamos a aprender')">🔊 Hear It</button></div></div>
+<div id="tab-ai" style="display:none"><div class="card"><h3>🤖 Phoenix AI Tutor</h3><p class="small">Ask anything. Examples: "teach me numbers", "how do I say I love you", "quiz me", "translate hello"</p><div class="chat" id="chatBox"><div class="msg ai">Hola! I'm Phoenix AI 🦅 Ask me to teach you, translate, or quiz you!</div></div><input id="aiInput" placeholder="Ask Phoenix AI..."><button onclick="askAI()">Send 🚀</button><button class="sec" onclick="speak('Hola, soy Phoenix, tu tutor')">🔊 Hear AI Voice</button></div></div>
+<div id="tab-friends" style="display:none"><div class="card"><h3>👥 Leaderboard & Friends</h3><p class="small">Beat your friends! Top XP wins. Add your friend's name below.</p><input id="friendName" placeholder="Friend's name"><button onclick="addFriend()">+ Add Friend</button><div id="board"></div></div></div>
+<div id="tab-profile" style="display:none">
+<div class="card"><h3>👤 My Account</h3><input id="nameInput" placeholder="Your name"><button onclick="saveName()">Save Name</button><p id="hello"></p><p id="profileStats"></p><button class="gold" onclick="goPro()">👑 GO PRO</button><button class="sec" onclick="resetAll()">Reset All Progress</button></div>
+<div class="card"><h3>💰 How To Pay For PRO</h3><p>1. Send 200 KES via M-Pesa to <b>0746413553</b><br>2. WhatsApp screenshot to <b>0746413553</b><br>3. You get code: <b>PHOENIX-PRO-2026</b><br>4. Enter code below to unlock!</p><input id="proCode" placeholder="Enter PRO code"><button class="green" onclick="unlockPro()">Unlock PRO</button></div>
+</div>
+</div>
+<nav><button id="n-home" class="on" onclick="go('home')">🏠<br>Home</button><button id="n-learn" onclick="go('learn')">📚<br>Learn</button><button id="n-dictionary" onclick="go('dictionary')">📖<br>Dictionary</button><button id="n-ai" onclick="go('ai')">🤖<br>AI Tutor</button><button id="n-friends" onclick="go('friends')">👥<br>Friends</button><button id="n-profile" onclick="go('profile')">👤<br>Profile</button></nav>
 <script>
-let data = JSON.parse(localStorage.getItem('phoenix')||'{"xp":0,"done":[],"streak":0,"lastDay":"","name":""}');
-let lessons=[
-["Hola","Hello","Hola, ¿cómo estás?","Hello, how are you?"],
-["Adiós","Goodbye","Adiós, hasta luego","Goodbye, see you later"],
-["Gracias","Thank you","Gracias por tu ayuda","Thank you for your help"],
-["Por favor","Please","Por favor, ayúdame","Please, help me"],
-["Sí / No","Yes / No","Sí, quiero aprender","Yes, I want to learn"],
-["Me llamo","My name is","Me llamo Chris","My name is Chris"],
-["¿Cómo te llamas?","What is your name?","¿Cómo te llamas?","What is your name?"],
-["Buenos días","Good morning","Buenos días, amigo","Good morning, friend"],
-["Te quiero","I love you","Te quiero mucho","I love you a lot"],
-["Vamos","Let's go","Vamos a aprender","Let's go learn"]
-];
-function save(){localStorage.setItem('phoenix',JSON.stringify(data));render();}
-function speak(t){speechSynthesis.speak(new SpeechSynthesisUtterance(t));}
-function listen(){
-let r=new (window.SpeechRecognition||window.webkitSpeechRecognition)();
-r.lang='es-ES';r.onresult=e=>{document.getElementById('listenResult').innerText="You said: "+e.results[0][0].transcript+" ✅ +10 XP";data.xp+=10;save();};
-r.start();
-}
-function saveName(){data.name=document.getElementById('nameInput').value;save();}
-function resetAll(){if(confirm('Reset all?')){localStorage.removeItem('phoenix');location.reload();}}
-function doLesson(i){
-let l=lessons[i];
-let ans=prompt("LESSON "+(i+1)+": "+l[0]+"\nMeans: "+l[1]+"\nExample: "+l[2]+"\n\nType the Spanish word for: "+l[1]);
-if(ans && ans.toLowerCase().trim()==l[0].toLowerCase()){alert("Correct! +10 XP 🔥");if(!data.done.includes(i)){data.done.push(i);}data.xp+=10;save();}
-else alert("Try again! Answer was: "+l[0]+"\nTap Hear to practice");
-speak(l[2]);
-}
-function quiz(){
-let q=lessons[Math.floor(Math.random()*lessons.length)];
-let a=prompt("QUIZ! What is Spanish for: "+q[1]+" ?");
-if(a && a.toLowerCase().trim()==q[0].toLowerCase()){alert("Correct! +20 XP!");data.xp+=20;save();}else alert("Answer: "+q[0]);
-}
+let D=JSON.parse(localStorage.getItem('phoenix3')||'{"xp":0,"done":[],"streak":1,"lastDay":"","name":"","pro":false,"friends":["Maria","Kevin","Aisha"]}');
+let lessons=[["Hola","Hello","Hola, ¿cómo estás?"],["Adiós","Goodbye","Adiós, hasta luego"],["Gracias","Thank you","Gracias por tu ayuda"],["Por favor","Please","Por favor, ayúdame"],["Sí / No","Yes / No","Sí, quiero aprender"],["Me llamo","My name is","Me llamo Phoenix"],["¿Cómo te llamas?","What is your name?","¿Cómo te llamas?"],["Buenos días","Good morning","Buenos días, amigo"],["Te quiero","I love you","Te quiero mucho"],["Vamos","Let's go","Vamos a aprender"]];
+let dict={hola:"Hello - Hola, ¿cómo estás?",hello:"Hola - Hola, amigo",adios:"Goodbye - Adiós",gracias:"Thank you - Gracias",agua:"Water - Quiero agua (I want water)",amor:"Love - Te quiero (I love you)",love:"Amor - Te quiero",friend:"Amigo - Mi amigo (My friend)",familia:"Family - Mi familia",family:"Familia",comida:"Food - Me gusta la comida",food:"Comida",casa:"House - Mi casa (My house)",house:"Casa",escuela:"School - Voy a la escuela",school:"Escuela",perro:"Dog - Mi perro",dog:"Perro",gato:"Cat - Mi gato",cat:"Gato",feliz:"Happy - Estoy feliz",happy:"Feliz",porfavor:"Please - Por favor",please:"Por favor",si:"Yes - Sí",no:"No - No",buenos:"Good morning - Buenos días",dias:"Days - Buenos días",quiero:"I want / I love - Te quiero"};
+function save(){localStorage.setItem('phoenix3',JSON.stringify(D));render();}
+function speak(t){try{speechSynthesis.speak(new SpeechSynthesisUtterance(t))}catch(e){}}
+function go(t){['home','learn','dictionary','ai','friends','profile'].forEach(x=>{document.getElementById('tab-'+x).style.display=x==t?'block':'none';document.getElementById('n-'+x).className=x==t?'on':''});window.scrollTo(0,0);}
+function level(){return Math.floor(D.xp/100)+1}
+function saveName(){D.name=document.getElementById('nameInput').value;save();alert('Saved! Hola, '+D.name)}
+function resetAll(){if(confirm('Reset everything?')){localStorage.removeItem('phoenix3');location.reload();}}
+function doLesson(i){let l=lessons[i];let a=prompt("LESSON "+(i+1)+": "+l[0]+" = "+l[1]+"\nExample: "+l[2]+"\n\nType Spanish for: "+l[1]);if(a&&a.toLowerCase().trim()==l[0].toLowerCase()){alert('Correct! +10 XP 🔥');if(!D.done.includes(i))D.done.push(i);D.xp+=10;save();}else alert('Answer: '+l[0]);speak(l[2]);}
+function doQuiz(){let q=lessons[Math.floor(Math.random()*lessons.length)];let a=prompt("QUIZ! Spanish for: "+q[1]+" ?");if(a&&a.toLowerCase().trim()==q[0].toLowerCase()){alert('Correct! +20 XP!');D.xp+=20;save();}else alert('Answer: '+q[0]);}
+function searchDict(){let q=document.getElementById('dictInput').value.toLowerCase().trim();let el=document.getElementById('dictResult');if(!q){el.innerHTML='';return;}let found=dict[q]||Object.keys(dict).find(k=>k.includes(q)||dict[k].toLowerCase().includes(q));el.innerHTML=found?'<div style="background:#2A2A3F;padding:10px;border-radius:10px;margin-top:8px"><b>'+q+'</b>: '+(dict[found]||dict[q])+'<br><button onclick="speak(\''+q+'\')">🔊 Hear</button></div>':'<p>Not found. Try: hola, gracias, amor, agua, amigo</p>';}
+function askAI(){let inp=document.getElementById('aiInput');let q=inp.value.trim();if(!q)return;let box=document.getElementById('chatBox');box.innerHTML+='<div class="msg me">'+q+'</div>';let low=q.toLowerCase();let ans="Great question! In Spanish, try this: <b>Hola, me llamo Phoenix, quiero aprender español</b> (Hello, I'm Phoenix, I want to learn Spanish). Practice it out loud!";
+if(low.includes('number')||low.includes('count'))ans="Numbers: 1=Uno, 2=Dos, 3=Tres, 4=Cuatro, 5=Cinco, 6=Seis, 7=Siete, 8=Ocho, 9=Nueve, 10=Diez. Say them with me!";
+else if(low.includes('love')||low.includes('quiero')||low.includes('te quiero'))ans="'I love you' = <b>Te quiero</b>. Say: Te quiero mucho (I love you a lot) ❤️";
+else if(low.includes('hello')||low.includes('hola'))ans="'Hello' = <b>Hola</b>. Full: Hola, ¿cómo estás? = Hello, how are you?";
+else if(low.includes('thank'))ans="'Thank you' = <b>Gracias</b>. Say: Gracias por tu ayuda!";
+else if(low.includes('name')||low.includes('llamo'))ans="'My name is...' = <b>Me llamo...</b> Example: Me llamo Chris. Your turn!";
+else if(low.includes('quiz'))ans="QUIZ TIME! What is Spanish for 'Thank you'? Type your answer here! (Answer: Gracias)";
+else if(low.includes('gracias'))ans="Correct! Gracias = Thank you. You earned +10 XP! Keep going!";
+else if(low.includes('goodbye')||low.includes('adios'))ans="'Goodbye' = <b>Adiós</b>. Say: Adiós, hasta luego!";
+else if(low.includes('how are you'))ans="'How are you?' = <b>¿Cómo estás?</b> Answer: Estoy bien, gracias!";
+box.innerHTML+='<div class="msg ai">'+ans+'</div>';D.xp+=5;save();inp.value='';box.scrollTop=9999;}
+function addFriend(){let n=document.getElementById('friendName').value.trim();if(n){D.friends.push(n);save();alert(n+' added!');}}
+function goPro(){alert('TO GO PRO:\n1. Send 200 KES via M-Pesa to 0746413553\n2. WhatsApp screenshot to 0746413553\n3. You get code: PHOENIX-PRO-2026\n\nThen go to Profile > Enter Code to unlock!');go('profile');}
+function unlockPro(){let c=document.getElementById('proCode').value.trim();if(c=='PHOENIX-PRO-2026'){D.pro=true;save();alert('PRO UNLOCKED! 👑 All lessons open!');}else alert('Wrong code. Demo code: PHOENIX-PRO-2026');}
 function render(){
-let today=new Date().toDateString();
-if(data.lastDay!==today){if(data.lastDay) data.streak++;else data.streak=1;data.lastDay=today;localStorage.setItem('phoenix',JSON.stringify(data));}
-document.getElementById('xp').innerText=data.xp;
-document.getElementById('streak').innerText=data.streak;
-document.getElementById('done').innerText=data.done.length;
-document.getElementById('hello').innerText=data.name?("Hola, "+data.name+"! Welcome back!"):"";
-let h='<div class="card"><h3>🎯 Daily Quiz</h3><button onclick="quiz()">Start Quiz +20 XP</button></div>';
-lessons.forEach((l,i)=>{
-let unlocked=i==0||data.done.includes(i-1);
-let done=data.done.includes(i);
-h+='<div class="card"><b>Lesson '+(i+1)+': '+l[0]+' - '+l[1]+'</b><br>'+(done?'✅ DONE':unlocked?'🔓 UNLOCKED':'🔒 LOCKED - Finish previous')+'<br><button onclick="speak(\''+l[2]+'\')">🔊 Hear</button><button onclick="doLesson('+i+')" '+(unlocked?'':'disabled')+'>Start Lesson</button></div>';
-});
-document.getElementById('lessons').innerHTML=h;
-}
-render();
-</script></body></html><!DOCTYPE html>
-<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PHOENIX SPANISH</title>
-<style>
-body{font-family:Arial;background:#FF6B35;color:#fff;text-align:center;margin:0;padding:20px}
-.card{background:#fff;color:#000;border-radius:15px;padding:15px;margin:10px auto;max-width:400px;text-align:left}
-button{background:#FF6B35;color:#fff;border:0;padding:10px 15px;border-radius:10px;font-weight:700;margin:5px;cursor:pointer}
-button:disabled{background:#ccc}
-input{width:90%;padding:10px;border-radius:10px;border:1px solid #ccc}
-.top{background:#fff;color:#000;border-radius:15px;padding:10px;max-width:400px;margin:auto}
-</style></head>
-<body>
-<h1>🔥 PHOENIX SPANISH</h1>
-<p>From Hola to Fluent</p>
-<div class="top"><b>⭐ XP: <span id="xp">0</span> | 🔥 Streak: <span id="streak">0</span> days | ✅ Lessons Done: <span id="done">0</span>/10</b><br><button onclick="resetAll()">Reset Progress</button></div>
-
-<div class="card"><h3>👤 Your Name</h3><input id="nameInput" placeholder="Type your name"><button onclick="saveName()">Save Name</button><p id="hello"></p></div>
-
-<div id="lessons"></div>
-
-<div class="card"><h3>🎤 Speak Practice</h3><p>Say: <b>Hola, me llamo Phoenix</b></p><button onclick="speak('Hola, me llamo Phoenix')">🔊 Hear It</button><button onclick="listen()">🎤 Speak Now</button><p id="listenResult"></p></div>
-
-<script>
-let data = JSON.parse(localStorage.getItem('phoenix')||'{"xp":0,"done":[],"streak":0,"lastDay":"","name":""}');
-let lessons=[
-["Hola","Hello","Hola, ¿cómo estás?","Hello, how are you?"],
-["Adiós","Goodbye","Adiós, hasta luego","Goodbye, see you later"],
-["Gracias","Thank you","Gracias por tu ayuda","Thank you for your help"],
-["Por favor","Please","Por favor, ayúdame","Please, help me"],
-["Sí / No","Yes / No","Sí, quiero aprender","Yes, I want to learn"],
-["Me llamo","My name is","Me llamo Chris","My name is Chris"],
-["¿Cómo te llamas?","What is your name?","¿Cómo te llamas?","What is your name?"],
-["Buenos días","Good morning","Buenos días, amigo","Good morning, friend"],
-["Te quiero","I love you","Te quiero mucho","I love you a lot"],
-["Vamos","Let's go","Vamos a aprender","Let's go learn"]
-];
-function save(){localStorage.setItem('phoenix',JSON.stringify(data));render();}
-function speak(t){speechSynthesis.speak(new SpeechSynthesisUtterance(t));}
-function listen(){
-let r=new (window.SpeechRecognition||window.webkitSpeechRecognition)();
-r.lang='es-ES';r.onresult=e=>{document.getElementById('listenResult').innerText="You said: "+e.results[0][0].transcript+" ✅ +10 XP";data.xp+=10;save();};
-r.start();
-}
-function saveName(){data.name=document.getElementById('nameInput').value;save();}
-function resetAll(){if(confirm('Reset all?')){localStorage.removeItem('phoenix');location.reload();}}
-function doLesson(i){
-let l=lessons[i];
-let ans=prompt("LESSON "+(i+1)+": "+l[0]+"\nMeans: "+l[1]+"\nExample: "+l[2]+"\n\nType the Spanish word for: "+l[1]);
-if(ans && ans.toLowerCase().trim()==l[0].toLowerCase()){alert("Correct! +10 XP 🔥");if(!data.done.includes(i)){data.done.push(i);}data.xp+=10;save();}
-else alert("Try again! Answer was: "+l[0]+"\nTap Hear to practice");
-speak(l[2]);
-}
-function quiz(){
-let q=lessons[Math.floor(Math.random()*lessons.length)];
-let a=prompt("QUIZ! What is Spanish for: "+q[1]+" ?");
-if(a && a.toLowerCase().trim()==q[0].toLowerCase()){alert("Correct! +20 XP!");data.xp+=20;save();}else alert("Answer: "+q[0]);
-}
-function render(){
-let today=new Date().toDateString();
-if(data.lastDay!==today){if(data.lastDay) data.streak++;else data.streak=1;data.lastDay=today;localStorage.setItem('phoenix',JSON.stringify(data));}
-document.getElementById('xp').innerText=data.xp;
-document.getElementById('streak').innerText=data.streak;
-document.getElementById('done').innerText=data.done.length;
-document.getElementById('hello').innerText=data.name?("Hola, "+data.name+"! Welcome back!"):"";
-let h='<div class="card"><h3>🎯 Daily Quiz</h3><button onclick="quiz()">Start Quiz +20 XP</button></div>';
-lessons.forEach((l,i)=>{
-let unlocked=i==0||data.done.includes(i-1);
-let done=data.done.includes(i);
-h+='<div class="card"><b>Lesson '+(i+1)+': '+l[0]+' - '+l[1]+'</b><br>'+(done?'✅ DONE':unlocked?'🔓 UNLOCKED':'🔒 LOCKED - Finish previous')+'<br><button onclick="speak(\''+l[2]+'\')">🔊 Hear</button><button onclick="doLesson('+i+')" '+(unlocked?'':'disabled')+'>Start Lesson</button></div>';
-});
-document.getElementById('lessons').innerHTML=h;
+let today=new Date().toDateString();if(D.lastDay!==today){if(D.lastDay)D.streak++;D.lastDay=today;localStorage.setItem('phoenix3',JSON.stringify(D));}
+let lv=level(),pct=(D.xp%100);
+document.getElementById('xp1').innerText=D.xp;document.getElementById('streak1').innerText=D.streak;document.getElementById('done1').innerText=D.done.length+'/10';
+document.getElementById('homeName').innerText=D.name?'Hola, '+D.name+'!':'Hola, Learner!';document.getElementById('levelBadge').innerText='LEVEL '+lv+(lv<3?' • BEGINNER':lv<5?' • INTERMEDIATE':' • MASTER')+' '+(D.pro?'👑 PRO':'');
+document.getElementById('xpText').innerText=D.xp+' XP total';document.getElementById('xpBar').style.width=pct+'%';document.getElementById('nextLevel').innerText=pct+'/100 XP to Level '+(lv+1);
+document.getElementById('hello').innerText=D.name?('Hola, '+D.name+'!'):'Add your name above';document.getElementById('profileStats').innerHTML='⭐ XP: '+D.xp+'<br>🔥 Streak: '+D.streak+' days<br>✅ Lessons: '+D.done.length+'/10<br>🏆 Level: '+lv+'<br>👑 PRO: '+(D.pro?'YES - Unlocked!':'No - Free');
+document.getElementById('proStatus').innerText=D.pro?'✅ PRO ACTIVE - All Unlocked!':'🔒 Free: Only first 3 lessons unlocked';
+let h='';lessons.forEach((l,i)=>{let unlocked=D.pro||i==0||D.done.includes(i-1);let done=D.done.includes(i);h+='<div class="lesson"><div><b>Lesson '+(i+1)+': '+l[0]+'</b><br><span class="small">'+l[1]+' • '+l[2]+'</span><br>'+(done?'✅ DONE':unlocked?'🔓 OPEN':'🔒 LOCKED')+'</div><div><button onclick="speak(\''+l[2]+'\')">🔊</button><button onclick="doLesson('+i+')" '+(unlocked?'':'disabled')+'>Start</button></div></div>';});document.getElementById('lessons').innerHTML=h;
+let all=[{n:D.name||'You',xp:D.xp},{n:'Maria',xp:240},{n:'Kevin',xp:180},{n:'Aisha',xp:120}];D.friends.forEach(f=>{if(!['Maria','Kevin','Aisha'].includes(f))all.push({n:f,xp:50})});all.sort((a,b)=>b.xp-a.xp);let bh='';all.forEach((p,i)=>{bh+='<p>'+(i+1)+'. '+(i==0?'🥇':i==1?'🥈':i==2?'🥉':'')+' '+p.n+' - '+p.xp+' XP '+(p.n==(D.name||'You')?'← YOU':'')+'</p>';});document.getElementById('board').innerHTML=bh;document.getElementById('miniBoard').innerHTML=bh;
 }
 render();
 </script></body></html>
