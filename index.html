@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phoenix Spanish</title>
+<style>
+body{font-family:Arial;background:#f0f8ff;margin:0;padding:15px;text-align:center}
+.card{background:white;border-radius:15px;padding:20px;margin:10px 0;box-shadow:0 2px 10px #ccc}
+button{background:#58CC02;color:white;border:0;padding:12px 20px;border-radius:10px;font-size:16px;margin:5px;cursor:pointer}
+.gold{background:#FFC800;color:black}
+.blue{background:#1CB0F6}
+.lock{background:#FFF3CD;border:2px dashed #FFC800;padding:15px;border-radius:15px}
+.ad{background:#eee;font-size:12px;color:#888;padding:8px;border-radius:8px;margin-top:20px}
+input{padding:10px;width:80%;border-radius:10px;border:1px solid #ccc;text-align:center}
+</style>
+</head>
+<body>
+
+<h1>🔥 PHOENIX SPANISH</h1>
+<p>Learn Spanish - From Hola to Fluent</p>
+
+<div id="freeLesson" class="card">
+<h2>🎁 FREE LESSON TODAY</h2>
+<p><b>Hola = Hello</b><br>Gracias = Thank you<br>¿Cómo estás? = How are you?</p>
+<button onclick="speak('Hola, como estas')">🔊 Hear</button>
+<button onclick="alert('Great! You finished FREE lesson. Unlock for full app!')">✅ I Finished</button>
+</div>
+
+<div id="locked" class="card lock">
+<h2>🔒 LOCKED - FULL APP</h2>
+<p>✅ All 100+ Lessons (A1 to B2)<br>✅ AI Tutor<br>✅ Certificate<br>✅ Songs, Stories, Podcasts<br>✅ No big ads</p>
+<h3>Unlock for ONLY $1 (Ksh 130)</h3>
+<p><b>Step 1:</b> Send $1 via M-Pesa to the owner<br>
+<b>Step 2:</b> Owner sends you code<br>
+<b>Step 3:</b> Type code below:</p>
+<input id="code" placeholder="Type unlock code here"><br><br>
+<button class="gold" onclick="unlock()">🔓 UNLOCK FOR $1</button>
+<button class="blue" onclick="alert('Ask owner on WhatsApp for M-Pesa number and code!')">💬 Ask for M-Pesa Number</button>
+</div>
+
+<div id="fullApp" class="card" style="display:none">
+<h2>🎉 WELCOME TO FULL PHOENIX!</h2>
+<p>You are UNLOCKED! 🔥</p>
+<button onclick="speak('Yo quiero aprender espanol')">🔊 Speak</button>
+<button onclick="alert('Lesson 2: Me llamo... = My name is...')">📚 Lesson 2</button>
+<button onclick="alert('Lesson 3: Ser vs Estar explained!')">📖 Grammar: Ser vs Estar</
